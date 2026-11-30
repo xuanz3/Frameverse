@@ -1,60 +1,64 @@
-# FRAMEVERSE / VISUAL CULTURE ARCHIVE
+# FRAMEVERSE / Visual Culture Archive
 
-FRAMEVERSE is an independently presented visual archive of **Zenless Zone Zero** aesthetics, scenes, character card layouts, CG art, Bangboo graphics and UI design. It reimagines the earlier figure-collecting site as a graphic / cultural exploration experience.
+FRAMEVERSE is an independent, unofficial visual archive exploring the design universe of Zenless Zone Zero through character cards, environments, cinematic art, Bangboo designs and interface graphics.
 
-**This website is independent and unofficial.** Zenless Zone Zero and all game imagery belong to their respective rights holders. The user provided the original art files; this source distribution is for personal/local review and does not grant permission to commercially reuse or publicly republish them.
+**Website design and development: Xuanze Chen.** This credit concerns the website interface, layout and implementation, not ownership of the featured game imagery.
 
-## Website credits
+[Website](https://frameverse.pages.dev/) · [GitHub](https://github.com/xuanz3/Frameverse)
 
-**Website design and development: Xuanze Chen.** The FRAMEVERSE interface, layout, presentation and website implementation carry this credit in the home hero, About page, footer and page metadata. This credit refers to the FRAMEVERSE website work, **not** ownership of the third-party Zenless Zone Zero character and art assets.
+## Quickstart
 
-## Run locally
+Node.js 18+ and Python 3 are required for the development and verification commands. The website has no npm dependencies.
 
-- Double-click `start.command` on macOS or `start.bat` on Windows, **or**
-- Run `npm run dev` with Node.js 18+, then visit `http://localhost:4173/`.
-- Run `npm test` to validate page structure and media references.
+```sh
+git clone https://github.com/xuanz3/Frameverse.git
+cd Frameverse
+npm run dev
+```
 
-There is no `npm install`: this is a **dependency-free static website** with HTML, CSS, vanilla JavaScript and an optional Node HTTP server. `build.py` generates the pages from `data/archive.json`. The original curated media are stored as optimized WebP files under `media/`.
+Open http://localhost:4173/. On macOS or Windows, use `start.command` or `start.bat` instead. The committed HTML pages can also be served by any static HTTP server.
 
-## Completed routes
+## Archive
 
-- `index.html` — cinematic hero with interactive slide switching, featured character and archive modules
-- `agents.html` — searchable character-card visual archive; twelve individual detail pages
-- `scenes.html` — 24 curated city images with category filters and full-screen viewer
-- `bangboo.html` — 22 Bangboo entries with class filters and viewer
-- `cg.html` — 9 CG works with a cinematic gallery
-- `ui.html` — 26 posters, illustrations and visual UI pieces
-- `wallpapers.html` — 6 optimized wallpapers with local download links
-- `journal.html` — four visual editorial entry points (not fabricated current news)
-- `about.html` — archive context and explicit unofficial status
+| Route | Content |
+| --- | --- |
+| `index.html` | Cinematic hero and featured archive entries |
+| `agents.html` | Searchable character cards and 12 individual detail pages |
+| `scenes.html` | 24 environment images with category filters |
+| `bangboo.html` | 22 entries with class filters |
+| `cg.html` | 9 cinematic images |
+| `ui.html` | 26 posters and interface graphics |
+| `wallpapers.html` | 6 wallpapers |
+| `journal.html` | Four editorial articles/entry points |
+| `about.html` | Archive context, website credits and rights notice |
 
-## Features
-
-Responsive navigation; accessible search overlay (Cmd/Ctrl+K); image viewer (arrow keys / Escape); hero rotation and manual controls; agent feature switching; functional filters; responsive designs; motion-reduced fallback; asset thumbnails and credits.
+Features include responsive navigation, keyboard-accessible search (Cmd/Ctrl+K), image viewer, hero controls, agent switching, category filters and reduced-motion support.
 
 ## Architecture
 
-- `scripts/prepare_assets.py` — one-time image curation from provided ZIP extractions (not needed to run site)
-- `data/archive.json` — curated inventory / descriptions
-- `build.py` — statically writes the pages and global search index
-- `assets/site.css` — visual system / responsive design
-- `assets/site.js` — website interactions / search / lightbox
-- `media/` — optimized selected game visual assets
-- `tests/` — structural checks
+- `data/archive.json`: curated inventory and descriptions.
+- `build.py`: static HTML and search index generation.
+- `assets/site.css`: responsive design system.
+- `assets/site.js`: navigation, search, filters and lightbox.
+- `media/`: optimized WebP game imagery.
+- `scripts/prepare_assets.py`: optional media preparation using Pillow and a local source directory; original source files are not included.
+- `tests/`: structural and content validation.
 
-## Image availability and limitations
+## Development and deployment
 
-No standalone transparent full-body character Live2D / 3D assets were provided; character pages use the selected **character-card posters**. The scene screenshots preserve embedded attribution / screenshot identifiers. Real-time events, live game data, authentication, paid services and 3D model viewers are not implemented. No tracking or personal-data collection is enabled. Public redistribution of third-party images requires permission; audit the image inventory and embedded screenshot identifiers before deployment.
+```sh
+python3 build.py
+npm test
+```
 
-## Source, version history and deployment
+GitHub Actions verifies that generated pages are current and runs the structural test suite. Optional Playwright scripts provide additional browser checks. Review desktop and mobile layouts when changing the interface.
 
-- GitHub repository: https://github.com/xuanz3/FRAMEVERSE
-- Automated checks: `.github/workflows/checks.yml` on pushes and pull requests.
-- This repository uses actual Git commits, feature branches and merges; it does not artificially backdate activity.
-- For the initial remote push, use `PUBLISH_TO_GITHUB.command` on macOS or GitHub Desktop with the repository folder, **including its `.git` directory**.
-- After the initial push, connect the repo to Netlify via **Add new project → Import an existing project → GitHub → FRAMEVERSE**. Select an empty build command and `/` as the publish directory.
-- Any future change should be made on a feature branch and proposed as a Pull Request.
+For Cloudflare Pages, connect the repository, select `main`, use no framework preset and publish the repository root as static output. No server or npm installation is required for the deployed site. Review image redistribution permissions before deployment. Changes can be reviewed through feature branches and pull requests.
+
+## Scope and rights
+
+FRAMEVERSE is not affiliated with HoYoverse. Zenless Zone Zero, its characters, images and marks remain the property of their respective rights holders. The original art files were provided for the archive; this does not establish a licence for public redistribution or commercial use. Embedded source credits and screenshot identifiers are retained. Confirm permissions before republishing game imagery.
+
+The archive uses character-card artwork rather than standalone Live2D or 3D models. The journal is editorial content, not live game news. There is no live game-data integration, authentication, payment service or 3D model viewer. The website does not enable tracking or personal-data collection.
 
 ![FRAMEVERSE homepage preview](docs/home-preview.png)
-
-**Rights note:** The site's bespoke markup, style and interaction code is separate from the third-party Zenless Zone Zero visual materials. Possession of images does not establish redistribution rights. Confirm publisher permissions before public redistribution or commercial use.

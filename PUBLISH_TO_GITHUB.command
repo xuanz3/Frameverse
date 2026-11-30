@@ -1,6 +1,6 @@
 #!/bin/bash
-# FRAMEVERSE — publish the existing, authentic local Git history to GitHub.
-# This script does not rewrite timestamps or force-push.
+# FRAMEVERSE — publish the local main branch to GitHub.
+# Use a standard non-forced push.
 cd "$(dirname "$0")" || exit 1
 printf '\nFRAMEVERSE — GitHub publisher\n\n'
 if ! command -v git >/dev/null 2>&1; then
@@ -10,7 +10,7 @@ if ! command -v git >/dev/null 2>&1; then
   exit 1
 fi
 if ! git rev-parse --git-dir >/dev/null 2>&1; then
-  echo 'The .git folder is missing. Use the special GitHub upload ZIP, not the website-only ZIP.'
+  echo 'Git repository not found. Clone the FRAMEVERSE repository before publishing.'
   read -r -p 'Press Enter to exit... '
   exit 1
 fi

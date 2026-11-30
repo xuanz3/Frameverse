@@ -1,10 +1,14 @@
-"""Curate and downscale supplied Zenless assets into compressed fan-archive visuals."""
+"""Curate and downscale local Zenless assets for the visual archive."""
 from PIL import Image, ImageOps
 from pathlib import Path
 from collections import defaultdict
-import re,json,os
+import argparse,re,json,os
 ROOT=Path(__file__).resolve().parents[1]
-SRC=Path('/mnt/data/zzz_assets')
+parser=argparse.ArgumentParser(description='Prepare FRAMEVERSE media from local source assets.')
+parser.add_argument('source', type=Path, help='Directory containing wallpaper, cg, scene, ui and bangboo folders')
+SRC=parser.parse_args().source.expanduser().resolve()
+if not all((SRC / name).is_dir() for name in ('wallpaper', 'cg', 'scene', 'ui', 'bangboo')):
+    parser.error('Source directory must contain wallpaper, cg, scene, ui and bangboo subdirectories')
 OUT=ROOT/'media';OUT.mkdir(exist_ok=True)
 
 def ffiles(sub):
@@ -80,7 +84,7 @@ for i,(idx,title) in enumerate(zip(role_indices,role_names)):
         w,h=im.size
     role_data.append({'id':f'agent-{i+1:02d}','name':title,'subtitle':'VISUAL DOSSIER / '+str(i+1).zfill(2),'image':save(p,f'agent-{i+1:02d}',780,quality=84,contain=True),'aspect':round(w/h,2),'source':'ZZZ character card artwork'})
 
-# Decorative cards and layouts curated from user-supplied UI archive
+# Decorative cards and layouts from the local UI archive
 ui_posters=sorted([p for p in ui if any(k in str(p) for k in ['插画','节点海报','活动壁纸'])])
 ui_more=sorted([p for p in ui if any(k in str(p) for k in ['过塑手账','官方物料'])])
 ui_icons=sorted([p for p in ui if any(k in str(p) for k in ['音擎图鉴','驱动盘','邦布说明'])])
