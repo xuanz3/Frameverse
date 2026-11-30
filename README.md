@@ -1,12 +1,12 @@
 # FRAMEVERSE / Visual Culture Archive
 
-FRAMEVERSE is an independent, unofficial visual archive exploring the design universe of Zenless Zone Zero through character cards, environments, cinematic art, Bangboo designs and interface graphics.
+FRAMEVERSE is an unofficial fan archive of Zenless Zone Zero artwork, organised into character cards, environments, cinematics, Bangboo designs and interface graphics.
 
 **Website design and development: Xuanze Chen.** This credit concerns the website interface, layout and implementation, not ownership of the featured game imagery.
 
 [Website](https://frameverse.pages.dev/) · [GitHub](https://github.com/xuanz3/Frameverse)
 
-## Quickstart
+## Preview locally
 
 Node.js 18+ and Python 3 are required for the development and verification commands. The website has no npm dependencies.
 
@@ -32,9 +32,9 @@ Open http://localhost:4173/. On macOS or Windows, use `start.command` or `start.
 | `journal.html` | Four editorial articles/entry points |
 | `about.html` | Archive context, website credits and rights notice |
 
-Features include responsive navigation, keyboard-accessible search (Cmd/Ctrl+K), image viewer, hero controls, agent switching, category filters and reduced-motion support.
+Browse by category or open search with Cmd/Ctrl+K. The archive also has an image viewer, character switching, hero controls and reduced-motion support, with layouts for desktop and mobile.
 
-## Architecture
+## How the pages are built
 
 - `data/archive.json`: curated inventory and descriptions.
 - `build.py`: static HTML and search index generation.
@@ -55,7 +55,7 @@ GitHub Actions verifies that generated pages are current and runs the structural
 
 For Cloudflare Pages, connect the repository, select `main`, use no framework preset and publish the repository root as static output. No server or npm installation is required for the deployed site. Review image redistribution permissions before deployment. Changes can be reviewed through feature branches and pull requests.
 
-## Scope and rights
+## Artwork and credits
 
 FRAMEVERSE is not affiliated with HoYoverse. Zenless Zone Zero, its characters, images and marks remain the property of their respective rights holders. The original art files were provided for the archive; this does not establish a licence for public redistribution or commercial use. Embedded source credits and screenshot identifiers are retained. Confirm permissions before republishing game imagery.
 
