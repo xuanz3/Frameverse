@@ -44,7 +44,7 @@ Responsive navigation; accessible search overlay (Cmd/Ctrl+K); image viewer (arr
 
 ## Image availability and limitations
 
-No standalone transparent full-body character Live2D / 3D assets were provided; character pages use the selected **character-card posters**. The scene screenshots preserve embedded attribution / screenshot identifiers. Real-time events, live game data, authentication, paid services and 3D model viewers are not implemented. No tracking or personal-data collection is enabled.
+No standalone transparent full-body character Live2D / 3D assets were provided; character pages use the selected **character-card posters**. The scene screenshots preserve embedded attribution / screenshot identifiers. Real-time events, live game data, authentication, paid services and 3D model viewers are not implemented. No tracking or personal-data collection is enabled. Public redistribution of third-party images requires permission; audit the image inventory and embedded screenshot identifiers before deployment.
 
 ## Source, version history and deployment
 
